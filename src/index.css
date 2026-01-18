@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* E-commerce Dashboard Design System */
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 223 47% 13%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 223 47% 13%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 168 76% 42%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 223 47% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 223 47% 16%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 15 90% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 158 64% 52%;
+    --success-foreground: 222 47% 11%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    --border: 223 47% 20%;
+    --input: 223 47% 20%;
+    --ring: 168 76% 42%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 223 47% 9%;
+    --sidebar-foreground: 215 20% 65%;
+    --sidebar-primary: 168 76% 42%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 223 47% 16%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 223 47% 16%;
+    --sidebar-ring: 168 76% 42%;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(168, 76%, 42%) 0%, hsl(180, 70%, 35%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(15, 90%, 60%) 0%, hsl(30, 85%, 55%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(223, 47%, 14%) 0%, hsl(223, 47%, 12%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(223, 47%, 20%, 0.4) 0%, hsla(223, 47%, 15%, 0.2) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsla(0, 0%, 0%, 0.3);
+    --shadow-md: 0 8px 24px -8px hsla(0, 0%, 0%, 0.4);
+    --shadow-lg: 0 16px 48px -12px hsla(0, 0%, 0%, 0.5);
+    --shadow-glow: 0 0 40px -10px hsl(168, 76%, 42%, 0.3);
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
